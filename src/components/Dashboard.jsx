@@ -94,7 +94,7 @@ export default function Dashboard({
       {/* Cabeçalho */}
       <div className="glass-panel" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap', gap: '16px' }}>
         <div>
-          <h1 style={{ textAlign: 'left', marginBottom: '4px', background: 'none', webkitTextFillColor: 'initial', color: '#fff', fontSize: '1.8rem', fontWeight: 800 }}>Dashboard Financeiro</h1>
+          <h1 className="page-title" style={{ marginBottom: '4px' }}>Dashboard Financeiro</h1>
           <p className="subtitle" style={{ margin: 0, textAlign: 'left', fontSize: '0.85rem' }}>
             Olá, {user.user_metadata?.full_name || user.email}! Acompanhe suas contas.
           </p>

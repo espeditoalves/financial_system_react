@@ -4,11 +4,11 @@ export default function ContactPage({ user }) {
 
   return (
     <div className="page active">
-      <div className="page-header" style={{ marginBottom: '24px' }}>
-        <h1 className="page-title" style={{ textAlign: 'left', color: '#fff', fontSize: '2rem', fontWeight: 800 }}>Fale comigo</h1>
-        <p className="page-subtitle" style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
-          Dúvidas, sugestões ou algo quebrado? Manda um e-mail.
-        </p>
+      <div className="page-header">
+        <div>
+          <h1 className="page-title">Fale comigo</h1>
+          <p className="page-subtitle">Dúvidas, sugestões ou algo quebrado? Manda um e-mail.</p>
+        </div>
       </div>
 
       <div className="glass-panel" style={{ maxWidth: '480px', padding: '32px' }}>

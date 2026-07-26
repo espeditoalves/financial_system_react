@@ -42,10 +42,10 @@ export default function CategoriesPage({
 
   return (
     <div className="page active">
-      <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
+      <div className="page-header">
         <div>
-          <h1 className="page-title" style={{ textAlign: 'left', color: '#fff', fontSize: '2rem', fontWeight: 800 }}>Categorias</h1>
-          <p className="page-subtitle" style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Organize suas contas por tipo de gasto</p>
+          <h1 className="page-title">Categorias</h1>
+          <p className="page-subtitle">Organize suas contas por tipo de gasto</p>
         </div>
         <button className="btn btn-primary" onClick={openCreateModal} style={{ width: 'auto', marginTop: 0 }}>
           <span>+</span> Nova Categoria

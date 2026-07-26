@@ -34,9 +34,11 @@ export default function PaidAccountsPage({ paidAccounts = [], onDeletePaidAccoun
 
   return (
     <div className="page active">
-      <div className="page-header" style={{ marginBottom: '24px' }}>
-        <h1 className="page-title" style={{ textAlign: 'left', background: 'none', webkitTextFillColor: 'initial', color: '#fff', fontSize: '2rem', fontWeight: 800 }}>Contas Pagas</h1>
-        <p className="page-subtitle" style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Histórico completo de contas liquidadas e arquivadas</p>
+      <div className="page-header">
+        <div>
+          <h1 className="page-title">Contas Pagas</h1>
+          <p className="page-subtitle">Histórico completo de contas liquidadas e arquivadas</p>
+        </div>
       </div>
 
       {sortedMonths.length === 0 ? (

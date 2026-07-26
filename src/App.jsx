@@ -397,7 +397,7 @@ function App() {
       />
 
       {/* Conteúdo Principal */}
-      <main className="main-content" style={{ flex: 1, padding: '24px 40px', overflowX: 'hidden' }}>
+      <main className="main-content">
         {renderPage()}
       </main>
 

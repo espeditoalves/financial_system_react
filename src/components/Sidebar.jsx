@@ -127,8 +127,7 @@ export default function Sidebar({ currentPage, setCurrentPage, currentMonth, use
 
         <button
           onClick={onLogout}
-          className="btn btn-ghost btn-sm"
-          style={{ width: '100%', color: 'var(--error)', borderColor: 'rgba(239, 68, 68, 0.2)', background: 'rgba(239, 68, 68, 0.05)' }}
+          className="btn btn-ghost btn-sm logout-btn"
         >
           Sair da Conta
         </button>

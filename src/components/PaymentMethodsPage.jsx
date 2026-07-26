@@ -48,10 +48,10 @@ export default function PaymentMethodsPage({
 
   return (
     <div className="page active">
-      <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
+      <div className="page-header">
         <div>
-          <h1 className="page-title" style={{ textAlign: 'left', color: '#fff', fontSize: '2rem', fontWeight: 800 }}>Meios de Pagamento</h1>
-          <p className="page-subtitle" style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Gerencie suas contas bancárias, cartões de crédito/débito e carteiras</p>
+          <h1 className="page-title">Meios de Pagamento</h1>
+          <p className="page-subtitle">Gerencie suas contas bancárias, cartões de crédito/débito e carteiras</p>
         </div>
         <button className="btn btn-primary" onClick={openCreateModal} style={{ width: 'auto', marginTop: 0 }}>
           <span>+</span> Novo Meio

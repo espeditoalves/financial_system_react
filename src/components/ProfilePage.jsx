@@ -22,9 +22,11 @@ export default function ProfilePage({ user, onUpdateName, onUpdatePassword }) {
 
   return (
     <div className="page active">
-      <div className="page-header" style={{ marginBottom: '24px' }}>
-        <h1 className="page-title" style={{ textAlign: 'left', color: '#fff', fontSize: '2rem', fontWeight: 800 }}>Perfil</h1>
-        <p className="page-subtitle" style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Gerencie seu nome e sua senha de acesso</p>
+      <div className="page-header">
+        <div>
+          <h1 className="page-title">Perfil</h1>
+          <p className="page-subtitle">Gerencie seu nome e sua senha de acesso</p>
+        </div>
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', maxWidth: '480px' }}>
