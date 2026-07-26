@@ -1,4 +1,60 @@
+import { useEffect, useRef, useState } from 'react'
+import logo from '../assets/logo.png'
+
+const ICONS = {
+  dashboard: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M3 11.5 12 4l9 7.5" /><path d="M5 10v9.5a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10" /></svg>
+  ),
+  accounts: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M7 3h8l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" /><path d="M9 11h6M9 15h6" /></svg>
+  ),
+  installments: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="7" width="14" height="10" rx="2" /><path d="M7 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" /></svg>
+  ),
+  paid: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="m8.5 12.5 2.5 2.5 4.5-5" /></svg>
+  ),
+  payment_methods: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M4 21V10l8-6 8 6v11" /><path d="M9 21v-6h6v6M4 10h16" /></svg>
+  ),
+  categories: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="m12 3-1.9 4.3L5 8l4 3.5L7.8 16 12 13.5 16.2 16 15 11.5l4-3.5-5.1-.7Z" /></svg>
+  ),
+  contact: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" /></svg>
+  ),
+  gear: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" /></svg>
+  ),
+}
+
+const NAV_ITEMS = [
+  { id: 'dashboard', label: 'Home' },
+  { id: 'accounts', label: 'Contas' },
+  { id: 'installments', label: 'Parcelamentos' },
+  { id: 'paid', label: 'Pagas' },
+]
+
+const SETTINGS_ITEMS = [
+  { id: 'payment_methods', label: 'Meios de Pagamento' },
+  { id: 'categories', label: 'Categorias' },
+  { id: 'contact', label: 'Fale comigo' },
+]
+
 export default function Sidebar({ currentPage, setCurrentPage, currentMonth, user, onLogout }) {
+  const [gearOpen, setGearOpen] = useState(false)
+  const gearRef = useRef(null)
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (gearRef.current && !gearRef.current.contains(e.target)) {
+        setGearOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
+
   const formatMonth = (ym) => {
     const [y, m] = ym.split('-')
     return new Date(y, m - 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })
@@ -9,72 +65,66 @@ export default function Sidebar({ currentPage, setCurrentPage, currentMonth, use
     return str.charAt(0).toUpperCase() + str.slice(1)
   }
 
-  const navItems = [
-    { id: 'dashboard', label: 'Home', icon: '🏠' },
-    { id: 'accounts', label: 'Contas', icon: '📋' },
-    { id: 'installments', label: 'Parcelamentos', icon: '💳' },
-    { id: 'paid', label: 'Pagas', icon: '✅' },
-    { id: 'payment_methods', label: 'Meios de Pagamento', icon: '🏦' }
-  ]
+  const displayName = user.user_metadata?.full_name || user.email
+  const initial = displayName.charAt(0).toUpperCase()
+
+  const goTo = (page) => {
+    setCurrentPage(page)
+    setGearOpen(false)
+  }
 
   return (
     <aside className="sidebar">
       <div className="sidebar-logo">
-        <div className="logo-icon">💰</div>
+        <img src={logo} alt="" className="brand-mark" />
         <span className="logo-text">FinançasCasa</span>
       </div>
 
       <nav className="sidebar-nav">
-        {navItems.map((item) => (
+        {NAV_ITEMS.map((item) => (
           <button
             key={item.id}
             onClick={() => setCurrentPage(item.id)}
             className={`nav-item ${currentPage === item.id ? 'active' : ''}`}
-            style={{
-              width: '100%',
-              display: 'flex',
-              alignItems: 'center',
-              background: 'transparent',
-              border: 'none',
-              textAlign: 'left',
-              padding: '12px 16px',
-              cursor: 'pointer',
-              color: currentPage === item.id ? '#fff' : 'var(--text-muted)',
-              fontWeight: currentPage === item.id ? 600 : 500,
-              borderRadius: '12px',
-              transition: 'all 0.2s',
-              gap: '12px',
-              fontSize: '0.95rem'
-            }}
           >
-            <span className="nav-icon" style={{ fontSize: '1.2rem' }}>{item.icon}</span>
+            {ICONS[item.id]}
             <span>{item.label}</span>
           </button>
         ))}
       </nav>
 
-      <div className="sidebar-footer" style={{ padding: '16px', borderTop: '1px solid var(--glass-border)', marginTop: 'auto' }}>
-        <div className="user-info" style={{ marginBottom: '12px', display: 'flex', flexDirection: 'column' }}>
-          <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-            {user.user_metadata?.full_name || user.email}
-          </span>
-          <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Usuário Ativo</span>
+      <div className="sidebar-footer" ref={gearRef}>
+        <div className="sidebar-account">
+          <span className="avatar">{initial}</span>
+          <div className="account-info">
+            <div className="account-name">{displayName}</div>
+            <div className="account-month">📅 {capitalize(formatMonth(currentMonth))}</div>
+          </div>
+          <button
+            className={`gear-btn ${gearOpen ? 'open' : ''}`}
+            onClick={() => setGearOpen((v) => !v)}
+            title="Configurações"
+            aria-label="Configurações"
+          >
+            {ICONS.gear}
+          </button>
+
+          {gearOpen && (
+            <div className="gear-menu">
+              {SETTINGS_ITEMS.map((item) => (
+                <button key={item.id} className="gear-menu-item" onClick={() => goTo(item.id)}>
+                  {ICONS[item.id]}
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
-        <div className="current-month-display" style={{ fontSize: '0.8rem', color: 'var(--primary)', fontWeight: 600, marginBottom: '12px' }}>
-          📅 {capitalize(formatMonth(currentMonth))}
-        </div>
+
         <button
           onClick={onLogout}
-          className="btn btn-ghost"
-          style={{
-            padding: '8px 12px',
-            fontSize: '0.85rem',
-            width: '100%',
-            marginTop: 0,
-            border: '1px solid rgba(239, 68, 68, 0.2)',
-            color: 'var(--error)',
-            background: 'rgba(239, 68, 68, 0.05)'
-          }}
+          className="btn btn-ghost btn-sm"
+          style={{ width: '100%', color: 'var(--error)', borderColor: 'rgba(239, 68, 68, 0.2)', background: 'rgba(239, 68, 68, 0.05)' }}
         >
           Sair da Conta
         </button>

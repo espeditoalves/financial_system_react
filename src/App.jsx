@@ -8,11 +8,13 @@ import AccountsPage from './components/AccountsPage'
 import InstallmentsPage from './components/InstallmentsPage'
 import PaidAccountsPage from './components/PaidAccountsPage'
 import PaymentMethodsPage from './components/PaymentMethodsPage'
+import CategoriesPage from './components/CategoriesPage'
+import ContactPage from './components/ContactPage'
 import AccountModal from './components/AccountModal'
 import PaymentModal from './components/PaymentModal'
 import Toast from './components/Toast'
 
-const VALID_PAGES = ['dashboard', 'accounts', 'installments', 'paid', 'payment_methods']
+const VALID_PAGES = ['dashboard', 'accounts', 'installments', 'paid', 'payment_methods', 'categories', 'contact']
 const CURRENT_PAGE_STORAGE_KEY = 'financeApp:currentPage'
 
 function App() {
@@ -221,6 +223,43 @@ function App() {
     }
   }
 
+  // ────────────────────────────────────────────────────────────
+  // CATEGORIAS (CRUD)
+  // ────────────────────────────────────────────────────────────
+  const handleCreateCategory = async (data) => {
+    try {
+      await supabaseService.createCategory(data)
+      showToast('Categoria criada com sucesso!')
+      loadData()
+    } catch (err) {
+      console.error(err)
+      showToast(err.message || 'Erro ao criar categoria', 'error')
+    }
+  }
+
+  const handleUpdateCategory = async (id, data) => {
+    try {
+      await supabaseService.updateCategory(id, data)
+      showToast('Categoria atualizada com sucesso!')
+      loadData()
+    } catch (err) {
+      console.error(err)
+      showToast('Erro ao atualizar categoria', 'error')
+    }
+  }
+
+  const handleDeleteCategory = async (id) => {
+    if (!window.confirm('Excluir esta categoria?')) return
+    try {
+      await supabaseService.deleteCategory(id)
+      showToast('Categoria excluída!')
+      loadData()
+    } catch (err) {
+      console.error(err)
+      showToast('Erro ao excluir categoria', 'error')
+    }
+  }
+
   // Roteador de telas
   const renderPage = () => {
     switch (currentPage) {
@@ -279,6 +318,17 @@ function App() {
             onDeletePaymentMethod={handleDeletePaymentMethod}
           />
         )
+      case 'categories':
+        return (
+          <CategoriesPage
+            categories={categories}
+            onCreateCategory={handleCreateCategory}
+            onUpdateCategory={handleUpdateCategory}
+            onDeleteCategory={handleDeleteCategory}
+          />
+        )
+      case 'contact':
+        return <ContactPage user={session.user} />
       default:
         return <div style={{ padding: '24px' }}>Página não encontrada</div>
     }

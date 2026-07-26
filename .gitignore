@@ -38,3 +38,6 @@ pnpm-debug.log*
 *.njsproj
 *.sln
 *.sw?
+
+# Extensoes de IDE (Impeccable etc.)
+.agent/

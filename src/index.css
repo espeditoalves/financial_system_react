@@ -63,17 +63,19 @@ body {
   border-bottom: 1px solid var(--glass-border);
 }
 
-.logo-icon {
-  font-size: 1.5rem;
-  animation: pulse 2s infinite;
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
 }
 
-.logo-text {
+.logo-text,
+.brand-name {
   font-weight: 800;
   font-size: 1.25rem;
-  background: linear-gradient(135deg, #fff 30%, var(--text-muted));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #fff;
 }
 
 .sidebar-nav {
@@ -100,6 +102,12 @@ body {
   font-size: 0.95rem;
 }
 
+.nav-item svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
 .nav-item:hover {
   background: var(--glass-bg-hover);
   color: #fff;
@@ -110,6 +118,140 @@ body {
   background: rgba(99, 102, 241, 0.12);
   color: #fff;
   border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.nav-divider {
+  height: 1px;
+  background: var(--glass-border);
+  margin: 8px 16px;
+}
+
+/* Rodape da Sidebar: conta + engrenagem de configuracoes */
+.sidebar-footer {
+  margin-top: auto;
+  padding: 16px;
+  border-top: 1px solid var(--glass-border);
+  position: relative;
+}
+
+.sidebar-account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--glass-bg-hover);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.account-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.account-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.account-month {
+  font-size: 0.75rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.gear-btn {
+  margin-left: auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.gear-btn:hover,
+.gear-btn.open {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border);
+  color: #fff;
+}
+
+.gear-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.gear-menu {
+  position: absolute;
+  bottom: calc(100% - 8px);
+  right: 16px;
+  width: 200px;
+  background: rgba(15, 20, 32, 0.98);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.6);
+  padding: 6px;
+  z-index: 200;
+  animation: fadeIn 0.15s ease-out;
+}
+
+.gear-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 8px;
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.gear-menu-item:hover {
+  background: var(--glass-bg-hover);
+}
+
+.gear-menu-item svg {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.gear-menu-divider {
+  height: 1px;
+  background: var(--glass-border);
+  margin: 4px 6px;
 }
 
 /* Main Content Area */
@@ -224,6 +366,78 @@ body {
 .btn-icon:hover {
   background: var(--glass-bg-hover);
   transform: scale(1.1);
+}
+
+/* Tela de Autenticacao (Login/Cadastro) */
+.auth-card {
+  max-width: 420px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 36px 34px;
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.auth-card h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.auth-card .subtitle {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin-bottom: 24px;
+}
+
+.auth-forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: -10px 0 18px;
+}
+
+.auth-link {
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.auth-link:hover {
+  text-decoration: underline;
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.message {
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+
+.message.success {
+  background: var(--success-bg);
+  color: var(--success);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.message.error {
+  background: var(--error-bg);
+  color: var(--error);
+  border: 1px solid rgba(244, 63, 94, 0.2);
 }
 
 /* Modais Estilo Premium */
@@ -439,12 +653,6 @@ select option {
 @keyframes slideInRight {
   from { transform: translateX(100%); opacity: 0; }
   to { transform: translateX(0); opacity: 1; }
-}
-
-@keyframes pulse {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-  100% { transform: scale(1); }
 }
 
 /* Responsividade Geral */

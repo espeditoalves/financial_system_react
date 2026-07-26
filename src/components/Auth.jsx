@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { supabase } from '../lib/supabase'
+import logo from '../assets/logo.png'
 
 export default function Auth() {
   const [loading, setLoading] = useState(false)
@@ -42,12 +43,37 @@ export default function Auth() {
     }
   }
 
+  const handleForgotPassword = async () => {
+    if (!email) {
+      setMessage({ type: 'error', text: 'Digite seu e-mail acima para receber o link de redefinição.' })
+      return
+    }
+    setLoading(true)
+    setMessage({ type: '', text: '' })
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin,
+      })
+      if (error) throw error
+      setMessage({ type: 'success', text: 'Enviamos um link de redefinição de senha para o seu e-mail.' })
+    } catch (error) {
+      setMessage({ type: 'error', text: error.message || 'Não foi possível enviar o e-mail de redefinição.' })
+    } finally {
+      setLoading(false)
+    }
+  }
+
   return (
-    <div className="glass-card">
-      <h1>{isSignUp ? 'Criar Conta' : 'Bem-vindo'}</h1>
+    <div className="glass-panel auth-card">
+      <div className="auth-brand">
+        <img src={logo} alt="" className="brand-mark" />
+        <span className="brand-name">FinançasCasa</span>
+      </div>
+
+      <h1>{isSignUp ? 'Criar Conta' : 'Bem-vindo de volta'}</h1>
       <p className="subtitle">
-        {isSignUp 
-          ? 'Comece a gerenciar suas finanças hoje mesmo.' 
+        {isSignUp
+          ? 'Comece a gerenciar suas finanças hoje mesmo.'
           : 'Acesse sua conta para continuar.'}
       </p>
 
@@ -91,7 +117,15 @@ export default function Auth() {
           />
         </div>
 
-        <button type="submit" disabled={loading}>
+        {!isSignUp && (
+          <div className="auth-forgot-row">
+            <span className="auth-link" onClick={handleForgotPassword}>
+              Esqueceu a senha?
+            </span>
+          </div>
+        )}
+
+        <button type="submit" className="btn btn-primary" disabled={loading} style={{ width: '100%' }}>
           {loading ? 'Processando...' : isSignUp ? 'Cadastrar' : 'Entrar'}
         </button>
       </form>
