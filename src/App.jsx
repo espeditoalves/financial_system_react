@@ -11,6 +11,7 @@ import PaymentMethodsPage from './components/PaymentMethodsPage'
 import CategoriesPage from './components/CategoriesPage'
 import ContactPage from './components/ContactPage'
 import ProfilePage from './components/ProfilePage'
+import ResetPasswordPage from './components/ResetPasswordPage'
 import AccountModal from './components/AccountModal'
 import PaymentModal from './components/PaymentModal'
 import Toast from './components/Toast'
@@ -20,6 +21,7 @@ const CURRENT_PAGE_STORAGE_KEY = 'financeApp:currentPage'
 
 function App() {
   const [session, setSession] = useState(null)
+  const [isPasswordRecovery, setIsPasswordRecovery] = useState(false)
   const [currentPage, setCurrentPageState] = useState(() => {
     const stored = localStorage.getItem(CURRENT_PAGE_STORAGE_KEY)
     return VALID_PAGES.includes(stored) ? stored : 'dashboard'
@@ -92,8 +94,11 @@ function App() {
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
+    } = supabase.auth.onAuthStateChange((event, session) => {
       setSession(session)
+      if (event === 'PASSWORD_RECOVERY') {
+        setIsPasswordRecovery(true)
+      }
       if (!session) {
         // Limpa estados ao sair
         setAccounts([])
@@ -366,6 +371,10 @@ function App() {
       default:
         return <div style={{ padding: '24px' }}>Página não encontrada</div>
     }
+  }
+
+  if (isPasswordRecovery) {
+    return <ResetPasswordPage onDone={() => setIsPasswordRecovery(false)} />
   }
 
   if (!session) {
