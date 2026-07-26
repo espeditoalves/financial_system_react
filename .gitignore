@@ -3,11 +3,6 @@ node_modules
 .pnp
 .pnp.js
 
-# Python virtual environment
-venv
-__pycache__
-*.pyc
-
 # Testing
 coverage
 
