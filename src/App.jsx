@@ -12,10 +12,22 @@ import AccountModal from './components/AccountModal'
 import PaymentModal from './components/PaymentModal'
 import Toast from './components/Toast'
 
+const VALID_PAGES = ['dashboard', 'accounts', 'installments', 'paid', 'payment_methods']
+const CURRENT_PAGE_STORAGE_KEY = 'financeApp:currentPage'
+
 function App() {
   const [session, setSession] = useState(null)
-  const [currentPage, setCurrentPage] = useState('dashboard')
+  const [currentPage, setCurrentPageState] = useState(() => {
+    const stored = localStorage.getItem(CURRENT_PAGE_STORAGE_KEY)
+    return VALID_PAGES.includes(stored) ? stored : 'dashboard'
+  })
   const [currentMonth, setCurrentMonth] = useState(() => new Date().toISOString().slice(0, 7))
+
+  // Mantém a página atual salva para sobreviver a um reload
+  const setCurrentPage = useCallback((page) => {
+    localStorage.setItem(CURRENT_PAGE_STORAGE_KEY, page)
+    setCurrentPageState(page)
+  }, [])
 
   // Dados do banco
   const [accounts, setAccounts] = useState([])
