@@ -10,11 +10,12 @@ import PaidAccountsPage from './components/PaidAccountsPage'
 import PaymentMethodsPage from './components/PaymentMethodsPage'
 import CategoriesPage from './components/CategoriesPage'
 import ContactPage from './components/ContactPage'
+import ProfilePage from './components/ProfilePage'
 import AccountModal from './components/AccountModal'
 import PaymentModal from './components/PaymentModal'
 import Toast from './components/Toast'
 
-const VALID_PAGES = ['dashboard', 'accounts', 'installments', 'paid', 'payment_methods', 'categories', 'contact']
+const VALID_PAGES = ['dashboard', 'accounts', 'installments', 'paid', 'payment_methods', 'categories', 'contact', 'profile']
 const CURRENT_PAGE_STORAGE_KEY = 'financeApp:currentPage'
 
 function App() {
@@ -260,6 +261,31 @@ function App() {
     }
   }
 
+  // ────────────────────────────────────────────────────────────
+  // PERFIL DO USUÁRIO
+  // ────────────────────────────────────────────────────────────
+  const handleUpdateName = async (fullName) => {
+    try {
+      const { error } = await supabase.auth.updateUser({ data: { full_name: fullName } })
+      if (error) throw error
+      showToast('Nome atualizado com sucesso!')
+    } catch (err) {
+      console.error(err)
+      showToast(err.message || 'Erro ao atualizar o nome', 'error')
+    }
+  }
+
+  const handleUpdatePassword = async (password) => {
+    try {
+      const { error } = await supabase.auth.updateUser({ password })
+      if (error) throw error
+      showToast('Senha atualizada com sucesso!')
+    } catch (err) {
+      console.error(err)
+      showToast(err.message || 'Erro ao atualizar a senha', 'error')
+    }
+  }
+
   // Roteador de telas
   const renderPage = () => {
     switch (currentPage) {
@@ -329,6 +355,14 @@ function App() {
         )
       case 'contact':
         return <ContactPage user={session.user} />
+      case 'profile':
+        return (
+          <ProfilePage
+            user={session.user}
+            onUpdateName={handleUpdateName}
+            onUpdatePassword={handleUpdatePassword}
+          />
+        )
       default:
         return <div style={{ padding: '24px' }}>Página não encontrada</div>
     }
