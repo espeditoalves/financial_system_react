@@ -185,7 +185,7 @@ BEGIN
   INSERT INTO public.payment_methods (user_id, name, type) VALUES
     (NEW.id, 'Dinheiro', 'Dinheiro'),
     (NEW.id, 'Débito',   'Cartão de Débito'),
-    (NEW.id, 'Crédito',  'Cartão de Crédito'),
+    (NEW.id, 'AMEX',     'Cartão de Crédito'),
     (NEW.id, 'PIX',      'Pix'),
     (NEW.id, 'Boleto',   'Outros')
   ON CONFLICT (user_id, name) DO NOTHING;
